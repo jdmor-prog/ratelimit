@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login con Rate Limit</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    {% if usuario %}
+        <div class="container">
+            <h2>Bienvenido, {{ usuario }}!</h2>
+            <a href="/logout">Cerrar sesión</a>
+        </div>
+    {% else %}
+        <div class="container">
+            <h2>Iniciar sesión</h2>
+            <form id="loginForm">
+                <label for="usuario">Usuario</label>
+                <input type="text" name="usuario" id="usuario" required autocomplete="username">
+                <label for="password">Contraseña</label>
+                <input type="password" name="password" id="password" required autocomplete="current-password">
+                <button type="submit">Ingresar</button>
+                <div id="error" class="error"></div>
+            </form>
+        </div>
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+    {% endif %}
+</body>
+</html>
